@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudarshan R | Sr. Territory Sales Executive</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root {
+  --bg: #06060e;
+  --bg-card: #0d0d18;
+  --accent: #f0a500;
+  --accent-dim: rgba(240,165,0,0.10);
+  --accent-dim2: rgba(240,165,0,0.05);
+  --text: #e4e4f0;
+  --text-muted: #7a7a96;
+  --text-dim: #3e3e58;
+  --border: rgba(255,255,255,0.055);
+  --border-accent: rgba(240,165,0,0.22);
+  --nav-w: 264px;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.7;
+  display:flex;
+}
+
+/* ── NAV ── */
+nav{
+  width:var(--nav-w);
+  min-height:100vh;
+  position:fixed;
+  top:0;left:0;
+  background:rgba(8,8,16,0.96);
+  border-right:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  display:flex;
+  flex-direction:column;
+  padding:2.5rem 1.75rem;
+  z-index:100;
+}
+
+.nav-brand{margin-bottom:2.5rem;}
+
+.nav-brand .initials{
+  width:46px;height:46px;
+  border-radius:12px;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);
+  font-weight:800;font-size:18px;
+  color:#06060e;
+  margin-bottom:1rem;
+}
+
+.nav-brand h2{
+  font-family:var(--font-head);
+  font-size:15px;font-weight:700;
+  color:var(--text);line-height:1.3;
+}
+
+.nav-brand p{
+  font-size:10.5px;
+  color:var(--text-muted);
+  margin-top:3px;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+
+nav ul{list-style:none;display:flex;flex-direction:column;gap:3px;}
+
+nav ul li a{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 13px;
+  border-radius:9px;
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:13.5px;font-weight:500;
+  transition:all 0.2s ease;
+  letter-spacing:0.01em;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+  background:var(--accent-dim);
+  color:var(--accent);
+}
+
+.dot{
+  width:5px;height:5px;border-radius:50%;
+  background:currentColor;opacity:0.5;flex-shrink:0;
+}
+
+.nav-footer{
+  margin-top:auto;
+  padding-top:1.75rem;
+  border-top:1px solid var(--border);
+}
+
+.nav-footer a{
+  display:flex;align-items:center;gap:8px;
+  color:var(--text-muted);text-decoration:none;
+  font-size:12px;margin-bottom:9px;
+  transition:color 0.2s;
+  word-break:break-all;
+}
+
+.nav-footer a:hover{color:var(--accent);}
+
+/* ── MAIN ── */
+main{
+  margin-left:var(--nav-w);
+  flex:1;
+  max-width:calc(100vw - var(--nav-w));
+}
+
+section{
+  padding:5rem 4rem;
+  border-bottom:1px solid var(--border);
+}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(240,165,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,165,0,0.025) 1px, transparent 1px);
+  background-size:64px 64px;
+  pointer-events:none;
+}
+
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle, rgba(240,165,0,0.055) 0%, transparent 68%);
+  top:-120px;right:-80px;
+  pointer-events:none;
+}
+
+.hero-label{
+  font-size:10.5px;font-weight:600;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:1.4rem;
+  display:flex;align-items:center;gap:12px;
+  position:relative;
+}
+
+.hero-label::before{
+  content:'';display:block;
+  width:28px;height:1px;background:var(--accent);
+}
+
+h1.hero-name{
+  font-family:var(--font-head);
+  font-size:clamp(3rem,5.5vw,5.2rem);
+  font-weight:800;line-height:1.0;
+  color:var(--text);
+  margin-bottom:1rem;
+  letter-spacing:-0.025em;
+  position:relative;
+}
+
+h1.hero-name span{color:var(--accent);}
+
+.hero-title{
+  font-size:1.05rem;
+  color:var(--text-muted);
+  font-weight:400;
+  margin-bottom:1.75rem;
+  position:relative;
+}
+
+.hero-summary{
+  max-width:580px;
+  color:var(--text-muted);
+  font-size:14.5px;
+  line-height:1.85;
+  margin-bottom:2.25rem;
+  position:relative;
+}
+
+.hero-badges{
+  display:flex;gap:9px;flex-wrap:wrap;
+  margin-bottom:2.25rem;
+  position:relative;
+}
+
+.badge{
+  padding:5px 13px;border-radius:100px;
+  border:1px solid var(--border-accent);
+  font-size:11.5px;font-weight:500;
+  color:var(--accent);background:var(--accent-dim2);
+}
+
+.cta-row{display:flex;gap:11px;position:relative;}
+
+.btn-primary{
+  padding:11px 22px;
+  background:var(--accent);color:#06060e;
+  border:none;border-radius:10px;
+  font-size:13.5px;font-weight:600;
+  font-family:var(--font-body);cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:7px;
+  transition:opacity 0.2s;
+}
+.btn-primary:hover{opacity:0.88;}
+
+.btn-ghost{
+  padding:11px 22px;
+  background:transparent;color:var(--text-muted);
+  border:1px solid var(--border);border-radius:10px;
+  font-size:13.5px;font-weight:500;
+  font-family:var(--font-body);cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:7px;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--border-accent);color:var(--accent);}
+
+.hero-stats{
+  display:flex;gap:2.75rem;
+  margin-top:3.75rem;padding-top:3rem;
+  border-top:1px solid var(--border);
+  position:relative;
+}
+
+.stat-item .num{
+  font-family:var(--font-head);
+  font-size:2.1rem;font-weight:800;
+  color:var(--text);line-height:1;
+}
+
+.stat-item .num span{color:var(--accent);}
+
+.stat-item .label{
+  font-size:11px;color:var(--text-muted);
+  margin-top:4px;text-transform:uppercase;letter-spacing:0.08em;
+}
+
+/* ── SECTION HEADER ── */
+.section-header{margin-bottom:2.75rem;}
+
+.section-label{
+  font-size:10px;font-weight:600;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.55rem;
+  display:flex;align-items:center;gap:10px;
+}
+
+.section-label::before{
+  content:'';display:block;
+  width:18px;height:1px;background:var(--accent);
+}
+
+.section-title{
+  font-family:var(--font-head);
+  font-size:clamp(1.75rem,2.8vw,2.3rem);
+  font-weight:700;color:var(--text);
+  letter-spacing:-0.015em;line-height:1.2;
+}
+
+/* ── ABOUT ── */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:start;
+}
+
+.about-text p{
+  color:var(--text-muted);margin-bottom:1.15rem;
+  font-size:14.5px;line-height:1.88;
+}
+
+.about-text p strong{color:var(--text);font-weight:500;}
+
+.about-cards{display:flex;flex-direction:column;gap:14px;}
+
+.info-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:1.1rem 1.4rem;
+}
+
+.info-card .card-label{
+  font-size:10px;text-transform:uppercase;
+  letter-spacing:0.12em;color:var(--text-dim);margin-bottom:5px;
+}
+
+.info-card .card-value{font-size:13.5px;color:var(--text);font-weight:500;}
+
+.ai-card{
+  background:var(--accent-dim2);
+  border:1px solid var(--border-accent);
+  border-radius:13px;
+  padding:1.1rem 1.4rem;
+}
+
+.ai-card .ai-label{
+  display:flex;align-items:center;gap:7px;
+  font-size:10px;text-transform:uppercase;
+  letter-spacing:0.12em;color:var(--accent);margin-bottom:7px;
+  font-weight:600;
+}
+
+.ai-card p{font-size:13px;color:var(--text-muted);line-height:1.72;}
+
+/* ── SKILLS ── */
+.skills-groups{display:flex;flex-direction:column;gap:2.4rem;}
+
+.skill-group h3{
+  font-family:var(--font-head);
+  font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.13em;
+  color:var(--text-muted);margin-bottom:1rem;
+}
+
+.skill-tags{display:flex;flex-wrap:wrap;gap:9px;}
+
+.skill-tag{
+  padding:7px 15px;border-radius:8px;
+  background:var(--bg-card);border:1px solid var(--border);
+  font-size:13px;color:var(--text);
+  transition:all 0.2s;cursor:default;
+}
+
+.skill-tag:hover{
+  border-color:var(--border-accent);
+  color:var(--accent);background:var(--accent-dim2);
+}
+
+.skill-tag.featured{
+  border-color:var(--border-accent);
+  color:var(--accent);background:var(--accent-dim2);
+}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:11px;
+}
+
+.tool-pill{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:10px;padding:11px 15px;
+  font-size:13px;color:var(--text-muted);
+  text-align:center;transition:all 0.2s;cursor:default;
+}
+
+.tool-pill:hover{border-color:var(--border-accent);color:var(--text);}
+
+/* ── EXPERIENCE ── */
+.timeline{position:relative;padding-left:2rem;}
+
+.timeline::before{
+  content:'';position:absolute;
+  left:0;top:10px;bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,var(--accent) 0%,var(--text-dim) 60%,transparent 100%);
+}
+
+.timeline-item{
+  position:relative;
+  margin-bottom:3rem;padding-bottom:3rem;
+  border-bottom:1px solid var(--border);
+}
+
+.timeline-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+
+.timeline-dot{
+  position:absolute;
+  left:-2rem;top:7px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--accent);
+  border:2px solid var(--bg);
+  transform:translateX(-4px);
+  box-shadow:0 0 12px rgba(240,165,0,0.35);
+}
+
+.timeline-dot.dim{background:var(--text-dim);box-shadow:none;}
+
+.timeline-meta{
+  display:flex;align-items:center;gap:11px;
+  margin-bottom:7px;flex-wrap:wrap;
+}
+
+.timeline-period{
+  font-size:11.5px;color:var(--text-dim);
+  font-weight:500;letter-spacing:0.04em;
+}
+
+.timeline-current{
+  font-size:9.5px;padding:3px 10px;border-radius:100px;
+  background:var(--accent-dim);color:var(--accent);
+  font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+}
+
+.timeline-company{
+  font-family:var(--font-head);
+  font-size:1.2rem;font-weight:700;
+  color:var(--text);margin-bottom:2px;
+}
+
+.timeline-role{
+  font-size:13.5px;color:var(--accent);
+  font-weight:500;margin-bottom:1rem;
+}
+
+.timeline-desc{list-style:none;display:flex;flex-direction:column;gap:8px;}
+
+.timeline-desc li{
+  font-size:14px;color:var(--text-muted);
+  line-height:1.72;display:flex;gap:10px;
+}
+
+.timeline-desc li::before{
+  content:'→';color:var(--accent);
+  flex-shrink:0;font-size:12px;margin-top:2px;
+}
+
+.ai-highlight{
+  margin-top:1.1rem;
+  padding:.95rem 1.2rem;
+  background:var(--accent-dim2);
+  border:1px solid var(--border-accent);
+  border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0;
+}
+
+.ai-highlight .ai-title{
+  font-size:10px;text-transform:uppercase;letter-spacing:0.13em;
+  color:var(--accent);font-weight:600;margin-bottom:6px;
+}
+
+.ai-highlight p{font-size:13px;color:var(--text-muted);line-height:1.72;}
+
+.territory-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:.85rem;}
+
+.territory-badge{
+  font-size:11px;padding:3px 10px;border-radius:100px;
+  background:var(--bg-card);border:1px solid var(--border);
+  color:var(--text-muted);
+}
+
+/* ── EDUCATION ── */
+.edu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.4rem;
+}
+
+.edu-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:16px;padding:2rem;
+  position:relative;overflow:hidden;
+  transition:border-color 0.2s;
+}
+
+.edu-card:hover{border-color:var(--border-accent);}
+
+.edu-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:100%;height:2px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+}
+
+.edu-icon{font-size:28px;margin-bottom:1rem;}
+
+.edu-institution{
+  font-family:var(--font-head);
+  font-size:1.1rem;font-weight:700;
+  color:var(--text);margin-bottom:4px;
+}
+
+.edu-degree{font-size:13.5px;color:var(--text-muted);}
+
+/* ── CONTACT ── */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:start;
+}
+
+.contact-intro{
+  font-size:14.5px;color:var(--text-muted);
+  line-height:1.85;margin-bottom:2rem;
+}
+
+.contact-links{display:flex;flex-direction:column;gap:12px;}
+
+.contact-link{
+  display:flex;align-items:center;gap:14px;
+  text-decoration:none;color:var(--text-muted);
+  font-size:13.5px;transition:all 0.2s;
+  padding:13px 17px;border-radius:12px;
+  background:var(--bg-card);border:1px solid var(--border);
+}
+
+.contact-link:hover{color:var(--accent);border-color:var(--border-accent);}
+
+.contact-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--accent-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+
+/* ── ANIMATIONS ── */
+.fade-up{
+  opacity:0;transform:translateY(22px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.delay-1{transition-delay:0.1s;}
+.delay-2{transition-delay:0.2s;}
+.delay-3{transition-delay:0.3s;}
+.delay-4{transition-delay:0.4s;}
+
+/* ── FOOTER ── */
+footer{
+  padding:2rem 4rem;text-align:center;
+  font-size:12px;color:var(--text-dim);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{display:none;}
+  main{margin-left:0;max-width:100%;}
+  section{padding:3rem 1.5rem;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.75rem;flex-wrap:wrap;}
+  h1.hero-name{font-size:2.6rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="initials">SR</div>
+    <h2>Sudarshan R</h2>
+    <p>Sr. Territory Sales Executive</p>
+  </div>
+  <ul>
+    <li><a href="#hero" class="active"><span class="dot"></span> Home</a></li>
+    <li><a href="#about"><span class="dot"></span> About</a></li>
+    <li><a href="#skills"><span class="dot"></span> Skills</a></li>
+    <li><a href="#experience"><span class="dot"></span> Experience</a></li>
+    <li><a href="#education"><span class="dot"></span> Education</a></li>
+    <li><a href="#contact"><span class="dot"></span> Contact</a></li>
+  </ul>
+  <div class="nav-footer">
+    <a href="mailto:sudarshanrao912@gmail.com">✉ sudarshanrao912@gmail.com</a>
+    <a href="https://linkedin.com/in/sudarshanr21" target="_blank">↗ linkedin.com/in/sudarshanr21</a>
+    <a href="tel:+919538586327">📞 +91 95385 86327</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-label">Enterprise SaaS · MEA &amp; APAC</div>
+    <h1 class="hero-name">Sudarshan<br><span>R.</span></h1>
+    <p class="hero-title">Sr. Territory Sales Executive — Full-Cycle Pipeline to Close</p>
+    <p class="hero-summary">Enterprise SaaS sales professional with 4+ years of experience across MEA and APAC markets. From cold outreach to CXO-level deal closure — I build pipelines, run structured discovery, and close complex deals with AI-augmented precision.</p>
+    <div class="hero-badges">
+      <span class="badge">Enterprise SaaS</span>
+      <span class="badge">BANT Framework</span>
+      <span class="badge">CXO Engagement</span>
+      <span class="badge">AI-Augmented Selling</span>
+      <span class="badge">MEA &amp; APAC</span>
+    </div>
+    <div class="cta-row">
+      <a href="#contact" class="btn-primary">Get in touch →</a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="num">4<span>+</span></div>
+        <div class="label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">6<span>+</span></div>
+        <div class="label">MEA Markets</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">2</div>
+        <div class="label">Regions Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">5</div>
+        <div class="label">Roles Held</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header fade-up">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">The Story Behind the Numbers</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fade-up delay-1">
+        <p>I'm a <strong>results-driven Enterprise SaaS sales professional</strong> with 4+ years of experience spanning MEA and APAC markets. My journey began on the engineering shop floor before a deliberate pivot into B2B sales — a background that gave me a genuine respect for operational efficiency and the real problems businesses need to solve.</p>
+        <p>I specialize in <strong>full-cycle enterprise deals</strong> — from cold outreach and ICP-driven prospecting through structured CXO discovery, multi-stakeholder engagement, commercial negotiation, and closure. I don't just generate leads; I understand business pain, align solutions, and build trust across complex buying environments.</p>
+        <p>Currently at Vee Technologies, I lead outbound lead generation for APAC and the Middle East. I actively integrate <strong>AI tooling</strong> to make every touchpoint sharper, more personalized, and more timely — because the future of sales is human expertise amplified by intelligent systems.</p>
+      </div>
+      <div class="about-cards fade-up delay-2">
+        <div class="info-card">
+          <div class="card-label">Current Role</div>
+          <div class="card-value">Sr. Lead Generation Executive · Vee Technologies</div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">Location</div>
+          <div class="card-value">Bengaluru, India</div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">Markets</div>
+          <div class="card-value">MEA (KSA, UAE, Kuwait, Qatar, Oman, Bahrain) &amp; APAC</div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">Specialization</div>
+          <div class="card-value">Enterprise SaaS · Digital Transformation · RPA · ECM</div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-label">⚡ AI-Augmented Selling</div>
+          <p>Actively integrating AI to predict prospect engagement, draft hyper-personalized outreach at scale, and dynamically surface the most relevant case studies mid-conversation — giving every touchpoint a sharper edge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header fade-up">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">What I Bring to the Table</h2>
+    </div>
+    <div class="skills-groups">
+      <div class="skill-group fade-up delay-1">
+        <h3>Core Sales Competencies</h3>
+        <div class="skill-tags">
+          <span class="skill-tag featured">Enterprise SaaS Sales</span>
+          <span class="skill-tag featured">End-to-End Sales</span>
+          <span class="skill-tag">B2B Sales</span>
+          <span class="skill-tag featured">Pipeline Development</span>
+          <span class="skill-tag">SQL Creation</span>
+          <span class="skill-tag featured">Lead Generation</span>
+          <span class="skill-tag">BANT Framework</span>
+          <span class="skill-tag featured">Consultative Selling</span>
+          <span class="skill-tag">Account Management</span>
+          <span class="skill-tag">Territory Management</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up delay-2">
+        <h3>Stakeholder &amp; Communication</h3>
+        <div class="skill-tags">
+          <span class="skill-tag featured">C-Level Communication</span>
+          <span class="skill-tag">Multi-Stakeholder Engagement</span>
+          <span class="skill-tag featured">Commercial Negotiation</span>
+          <span class="skill-tag">Objection Handling</span>
+          <span class="skill-tag">Account Mapping &amp; ICP Development</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up delay-2">
+        <h3>Prospecting &amp; Outreach</h3>
+        <div class="skill-tags">
+          <span class="skill-tag featured">Outbound Prospecting</span>
+          <span class="skill-tag">Cold Calling &amp; Email Cadences</span>
+          <span class="skill-tag featured">AI-Powered Personalization</span>
+          <span class="skill-tag featured">CRM Management (Salesforce)</span>
+          <span class="skill-tag">Salesforce Reporting &amp; Forecasting</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up delay-3">
+        <h3>Sales Tech &amp; Intelligence Tools</h3>
+        <div class="tools-grid">
+          <div class="tool-pill">LinkedIn Sales Nav</div>
+          <div class="tool-pill">Apollo.io</div>
+          <div class="tool-pill">Lusha</div>
+          <div class="tool-pill">ZoomInfo</div>
+          <div class="tool-pill">Hunter.io</div>
+          <div class="tool-pill">Rocket Reach</div>
+          <div class="tool-pill">Signal Hire</div>
+          <div class="tool-pill">Salesforce CRM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header fade-up">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Career Timeline</h2>
+    </div>
+    <div class="timeline">
+
+      <!-- Vee Technologies -->
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">March 2026 – Present</span>
+          <span class="timeline-current">Current</span>
+        </div>
+        <div class="timeline-company">Vee Technologies</div>
+        <div class="timeline-role">Sr. Lead Generation Executive — APAC &amp; Middle East</div>
+        <ul class="timeline-desc">
+          <li>Drive outbound lead generation across APAC and Middle East markets, with focus on European-influenced enterprise accounts.</li>
+          <li>Identify and qualify high-value prospects through multi-channel outreach — cold calls, personalized email cadences, and LinkedIn engagement.</li>
+          <li>Build structured target account lists using ICP criteria and conduct deep account research prior to every engagement.</li>
+          <li>Leverage AI to generate hyper-personalized outreach tailored to prospect context, industry signals, and behavioral triggers.</li>
+          <li>Consistently meet and exceed monthly SQL and meeting-set targets in a competitive enterprise sales environment.</li>
+        </ul>
+        <div class="ai-highlight">
+          <div class="ai-title">⚡ AI in Action</div>
+          <p>Using AI to draft hyper-personalized email sequences based on live prospect signals, intent data, and news triggers — cutting manual research time while meaningfully improving reply rates.</p>
+        </div>
+      </div>
+
+      <!-- Avaali TSE -->
+      <div class="timeline-item fade-up delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">April 2023 – November 2025</span>
+        </div>
+        <div class="timeline-company">Avaali Solutions Pvt Ltd</div>
+        <div class="timeline-role">Sr. Territory Sales Executive / Account Executive — MEA</div>
+        <ul class="timeline-desc">
+          <li>Owned full MEA territory in a quota-carrying, end-to-end enterprise SaaS role across 6 markets.</li>
+          <li>Executed complete sales cycles: prospecting → structured discovery → solution alignment → demo coordination → commercial negotiation → closure.</li>
+          <li>Conducted discovery conversations with CXOs and functional heads to assess automation readiness, process inefficiencies, budget ownership, and decision structure.</li>
+          <li>Managed Salesforce pipeline with forecasting discipline, progressing opportunities through defined stages with high accuracy.</li>
+          <li>Partnered with pre-sales and technical teams to deliver tailored demos across RPA, ECM, VIM, and MDM enterprise use cases.</li>
+          <li>Engaged multi-stakeholder buying groups (IT, Finance, Operations, Procurement) through evaluation and negotiation phases.</li>
+          <li>Expanded existing accounts and identified cross-sell opportunities in F&amp;B, Retail, and Manufacturing verticals.</li>
+        </ul>
+        <div class="territory-badges">
+          <span class="territory-badge">🇸🇦 KSA</span>
+          <span class="territory-badge">🇦🇪 UAE</span>
+          <span class="territory-badge">🇰🇼 Kuwait</span>
+          <span class="territory-badge">🇶🇦 Qatar</span>
+          <span class="territory-badge">🇴🇲 Oman</span>
+          <span class="territory-badge">🇧🇭 Bahrain</span>
+        </div>
+        <div class="ai-highlight">
+          <div class="ai-title">⚡ AI in Action</div>
+          <p>Integrated AI to predict prospect engagement patterns, draft compelling hyper-personalized email sequences, and dynamically surface the most relevant case studies mid-conversation — making every customer interaction timely, precise, and impactful.</p>
+        </div>
+      </div>
+
+      <!-- Avaali ISR -->
+      <div class="timeline-item fade-up delay-2">
+        <div class="timeline-dot dim"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">June 2022 – April 2023</span>
+        </div>
+        <div class="timeline-company">Avaali Solutions Pvt Ltd</div>
+        <div class="timeline-role">Inside Sales Representative — MEA</div>
+        <ul class="timeline-desc">
+          <li>Generated qualified enterprise pipeline across Middle East markets through outbound cold calls, email cadences, and LinkedIn outreach.</li>
+          <li>Built target account lists using ICP criteria and conducted thorough account research prior to engagement.</li>
+          <li>Qualified leads using BANT framework to convert MQLs into Sales Qualified Opportunities (SQLs).</li>
+          <li>Scheduled and conducted initial discovery calls, transitioning mature opportunities into full sales engagement.</li>
+          <li>Consistently met or exceeded monthly SQL and meeting-set targets.</li>
+          <li>Supported territory-level demand generation including webinars and targeted outreach campaigns.</li>
+        </ul>
+      </div>
+
+      <!-- Amaryllis -->
+      <div class="timeline-item fade-up delay-3">
+        <div class="timeline-dot dim"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">February 2021 – March 2022</span>
+        </div>
+        <div class="timeline-company">Amaryllis Healthcare Pvt Ltd</div>
+        <div class="timeline-role">Business Development Representative</div>
+        <ul class="timeline-desc">
+          <li>Managed end-to-end sales cycle for hospital disposable products — from field prospecting to closure.</li>
+          <li>Generated leads through cold visits, field outreach, and relationship building with hospital procurement and medical professionals.</li>
+          <li>Conducted product presentations and negotiated commercial terms with purchase departments and key decision-makers.</li>
+          <li>Maintained account relationships to drive repeat business and ensure consistent order flow.</li>
+        </ul>
+      </div>
+
+      <!-- Minda -->
+      <div class="timeline-item fade-up delay-4">
+        <div class="timeline-dot dim"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">October 2019 – October 2020</span>
+        </div>
+        <div class="timeline-company">Minda Industries</div>
+        <div class="timeline-role">Jr. Process Engineer</div>
+        <ul class="timeline-desc">
+          <li>Designed jigs, fixtures, and special-purpose machines to improve manufacturing efficiency for automotive OEM clients.</li>
+          <li>Developed testing fixtures including a Combined Braking System setup for Piaggio Vespa; assisted in production line optimization.</li>
+          <li>Applied structured problem-solving, root cause analysis, and continuous improvement practices cross-functionally.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header fade-up">
+      <div class="section-label">Education</div>
+      <h2 class="section-title">Academic Background</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card fade-up delay-1">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-institution">Jain University</div>
+        <div class="edu-degree">Bachelor of Business Administration</div>
+      </div>
+      <div class="edu-card fade-up delay-2">
+        <div class="edu-icon">🔧</div>
+        <div class="edu-institution">NTTF</div>
+        <div class="edu-degree">Diploma — Tool and Die Making</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header fade-up">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up delay-1">
+        <p class="contact-intro">Whether you're looking for a high-performing sales professional to join your team or exploring growth opportunities across MEA and APAC — I'd love to connect. I'm open to roles in enterprise SaaS sales, territory management, and SDR leadership.</p>
+        <a href="mailto:sudarshanrao912@gmail.com" class="btn-primary">Send an Email →</a>
+      </div>
+      <div class="contact-links fade-up delay-2">
+        <a href="mailto:sudarshanrao912@gmail.com" class="contact-link">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div style="font-weight:500;color:var(--text);font-size:13px;margin-bottom:2px;">Email</div>
+            <div>sudarshanrao912@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+919538586327" class="contact-link">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div style="font-weight:500;color:var(--text);font-size:13px;margin-bottom:2px;">Phone</div>
+            <div>+91 95385 86327</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/sudarshanr21" target="_blank" class="contact-link">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div style="font-weight:500;color:var(--text);font-size:13px;margin-bottom:2px;">LinkedIn</div>
+            <div>linkedin.com/in/sudarshanr21</div>
+          </div>
+        </a>
+        <a class="contact-link" style="cursor:default;">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div style="font-weight:500;color:var(--text);font-size:13px;margin-bottom:2px;">Location</div>
+            <div>Bengaluru, India</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Sudarshan R &nbsp;·&nbsp; Bengaluru, India &nbsp;·&nbsp; Enterprise SaaS Sales Professional</p>
+  </footer>
+
+</main>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav ul li a');
+
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, {threshold: 0.35});
+
+sections.forEach(s => navObs.observe(s));
+
+const fadeEls = document.querySelectorAll('.fade-up');
+const fadeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      fadeObs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.08});
+
+fadeEls.forEach(el => {
+  if (el.closest('#hero')) {
+    el.classList.add('visible');
+  } else {
+    fadeObs.observe(el);
+  }
+});
+</script>
+</body>
+</html>
